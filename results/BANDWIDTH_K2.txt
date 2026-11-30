@@ -1,0 +1,15 @@
+K2 BANDWIDTH TEST
+
+Configured bandwidth:
+h2: 30 Mbps
+h3: 20 Mbps
+h4: 10 Mbps
+
+Measured TCP throughput:
+h1 -> h2: 27.0 Mbps
+h1 -> h3: 18.9 Mbps
+h1 -> h4: 9.48 Mbps
+
+Conclusion:
+Measured throughput is approximately 90-95% of configured
+bandwidth. The bandwidth differentiation is working correctly.

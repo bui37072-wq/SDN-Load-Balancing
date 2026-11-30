@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SDN project
+logs/
+*.log
+*.pid
+*.bak
+.venv/
+venv/

@@ -1,0 +1,41 @@
+K2 LOAD BALANCING EXPERIMENT SUMMARY
+
+Configuration:
+h2: CPU 1.2 - BW 30 Mbps
+h3: CPU 0.8 - BW 20 Mbps
+h4: CPU 0.4 - BW 10 Mbps
+
+Workload:
+60 concurrent HTTP requests per run
+3 runs per algorithm
+180 requests per algorithm
+540 requests total
+
+AVERAGE RESPONSE TIME:
+
+RR:
+Run 1: 0.029128 s
+Run 2: 0.020520 s
+Run 3: 0.036807 s
+Mean: 0.028818 s
+
+WRR:
+Run 1: 0.020970 s
+Run 2: 0.029941 s
+Run 3: 0.020536 s
+Mean: 0.023816 s
+
+LC:
+Run 1: 0.021504 s
+Run 2: 0.031466 s
+Run 3: 0.027247 s
+Mean: 0.026739 s
+
+DISTRIBUTION:
+RR: 20/20/20
+WRR: 30/20/10
+LC: 20/20/20 (initial verified run)
+
+PRELIMINARY CONCLUSION:
+WRR has the lowest mean response time in these experiments.
+Further testing with heavier workloads is required.
