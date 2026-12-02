@@ -1,54 +1,50 @@
-## 1. Server
+# SDN Load Balancing - Interface Specification
 
-| server_id | Host Mininet | IP |
+## 1. Server Configuration
+
+| server_id | Mininet Host | IP |
 |---|---|---|
-| 1 | h3 | 10.0.0.3 |
-| 2 | h4 | 10.0.0.4 |
-| 3 | h5 | 10.0.0.5 |
+| 1 | h2 | 10.0.0.2 |
+| 2 | h3 | 10.0.0.3 |
+| 3 | h4 | 10.0.0.4 |
 
-IP ảo của dịch vụ: 10.0.0.100
+## 2. Client Configuration
 
-## 2. Hàm chọn server
+| Client | Mininet Host | IP |
+|---|---|---|
+| Client 1 | h1 | 10.0.0.1 |
+| Client 2 | h5 | 10.0.0.5 |
 
-Mỗi giải thuật là một lớp có phương thức:
+Virtual IP: 10.0.0.100
 
-    select_server(state) -> int
+## 3. Server Selection Interface
 
-- Trả về 1, 2 hoặc 3 (server_id).
-- Nếu không còn server nào khỏe, trả về None.
-- Giải thuật được giữ biến nội bộ (ví dụ Round Robin nhớ lượt trước).
+Each algorithm provides:
 
-## 3. state
+    select_server(state) -> Optional[int]
 
-Một dict chứa danh sách 3 server:
+- Return server ID: 1, 2 or 3.
+- Return None if no healthy server is available.
+- Each algorithm may maintain internal state.
+
+## 4. State Structure
 
     state = {
-      "servers": [
-        {"id": 1, "active_conn": 4, "weight": 3, "healthy": True},
-        {"id": 2, "active_conn": 2, "weight": 2, "healthy": True},
-        {"id": 3, "active_conn": 0, "weight": 1, "healthy": False}
-      ]
+        "servers": [
+            {"id": 1, "active_conn": 4, "weight": 3, "healthy": True},
+            {"id": 2, "active_conn": 2, "weight": 2, "healthy": True},
+            {"id": 3, "active_conn": 0, "weight": 1, "healthy": False}
+        ]
     }
 
-- active_conn: số kết nối đang hoạt động (số nguyên >= 0).
-- weight: trọng số (số nguyên > 0), chỉ WRR dùng.
-- healthy: True nếu server nhận được yêu cầu, False nếu lỗi.
-- Giải thuật phải bỏ qua server có healthy = False.
+- active_conn: Number of active connections.
+- weight: Server weight, used by WRR.
+- healthy: Server health status.
 
-## 4. File kết quả CSV
-
-Mỗi dòng là một yêu cầu HTTP. Dòng đầu là tên cột:
+## 5. CSV Result Format
 
     timestamp,algo,scenario,run_id,server_id,status,rt_ms
 
-| Cột | Ý nghĩa | Ví dụ |
-|---|---|---|
-| timestamp | Lúc gửi yêu cầu, giây Unix | 1764200000.123 |
-| algo | rr, wrr hoặc lc | lc |
-| scenario | K1 đến K5 | K3 |
-| run_id | Lần chạy, 1 đến 5 | 2 |
-| server_id | Server xử lý (1, 2, 3), để trống nếu lỗi | 2 |
-| status | Mã HTTP (200, 503...) hoặc timeout | 200 |
-| rt_ms | Thời gian phản hồi, mili giây | 143.7 |
-Tên file: `results/{scenario}_{algo}_run{run_id}.csv`
-Ví dụ: `results/K3_lc_run2.csv`
+File naming:
+
+    results/{scenario}_{algo}_run{run_id}.csv

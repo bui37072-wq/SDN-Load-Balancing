@@ -1,0 +1,4 @@
+scenario,algo,runs,average_rt_ms_mean,p95_ms_mean,throughput_rps_mean,completed_requests_mean,failed_requests_mean,failure_rate_pct_mean,server_1_mean,server_2_mean,server_3_mean
+K4,rr,5,3553.771,12771.953,239.669,10000,0,0.0,3334,3333,3333
+K4,wrr,5,3553.771,12771.953,239.669,10000,0,0.0,3334,3333,3333
+K4,lc,5,3553.77,12772.688,239.689,10000,0,0.0,3665,3419.6,2915.4
